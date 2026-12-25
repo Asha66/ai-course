@@ -1,0 +1,78 @@
+ubuntu@ubuntu-ThinkPad-E470:~$ docker run -d --name mysql57_1 \
+  --network=mysql-network \
+  -e MYSQL_ROOT_PASSWORD=root_password \
+  -e MYSQL_DATABASE=nms \
+  -p 3307:3306 \
+  mysql:5.7
+docker: Error response from daemon: Conflict. The container name "/mysql57_1" is already in use by container "f54cfd6e849c426254e62a340b90fe3ab05fb1ac2b0bc14e4a65a05ea2685089". You have to remove (or rename) that container to be able to reuse that name.
+See 'docker run --help'.
+
+ubuntu@ubuntu-ThinkPad-E470:~$ docker rm mysql57_1
+mysql57_1
+
+ubuntu@ubuntu-ThinkPad-E470:~$ docker run -d --name mysql57_1   --network=mysql-network   -e MYSQL_ROOT_PASSWORD=root_password   -e MYSQL_DATABASE=nms   -p 3307:3306   mysql:5.7
+88821fb2fced41c04a97d1409de348732ab23f3136a8999fe240a20fd3df248d
+
+ubuntu@ubuntu-ThinkPad-E470:~$ docker ps -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                                                  NAMES
+88821fb2fced   mysql:5.7   "docker-entrypoint.s…"   6 seconds ago   Up 4 seconds   33060/tcp, 0.0.0.0:3307->3306/tcp, :::3307->3306/tcp   mysql57_1
+
+ubuntu@ubuntu-ThinkPad-E470:~$ docker ps 
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS         PORTS                                                  NAMES
+88821fb2fced   mysql:5.7   "docker-entrypoint.s…"   12 seconds ago   Up 9 seconds   33060/tcp, 0.0.0.0:3307->3306/tcp, :::3307->3306/tcp   mysql57_1
+
+ubuntu@ubuntu-ThinkPad-E470:~$ docker start mysql57_1
+mysql57_1
+
+ubuntu@ubuntu-ThinkPad-E470:~$ mysql -u root -p --host=127.0.0.1 --port=3307
+Enter password:         NAMES             NAMES
+88821fb2fced   mysql:5.7   "docker-entrypoint.s…"   4 months ago   Exited (255) 3 months ago   33060/tcp, 0.0.0.0:3307->3306/tcp, :::3307->3306/tcp   mysql57_1
+   NAMES
+88821fb2fced   mysql:5.7   "docker-entrypoint.s…"   4 months ago   Exited (255) 3 months ago   33060/tcp, 0.0.0.0:3307->3306/tcp, :::3307->3306/tcp   mysql57_1
+
+88821fb2fced   mysql:5.7   "docker-entrypoint.s…"   4 months ago   Exited (255) 3 months ago   33060/tcp, 0.0.0.0:3307->3306/tcp, :::3307->3306/tcp   mysql57_1
+
+ERROR 2013 (HY000): Lost connection to MySQL server at 'reading initial communication packet', system error: 2
+
+
+
+ubuntu@ubuntu-ThinkPad-E470:~$ docker ps 
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                                                  NAMES
+88821fb2fced   mysql:5.7   "docker-entrypoint.s…"   2 minutes ago   Up 2 minutes   33060/tcp, 0.0.0.0:3307->3306/tcp, :::3307->3306/tcp   mysql57_1
+ubuntu@ubuntu-ThinkPad-E470:~$ docker exec -it mysql57_1 mysql -u root -p
+Enter password: 
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+ubuntu@ubuntu-ThinkPad-E470:~$ docker exec -it mysql57_1 mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 3
+Server version: 5.7.44 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2023, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show database:
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'database:' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| nms                |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> \q
+Bye
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'root';
+
+

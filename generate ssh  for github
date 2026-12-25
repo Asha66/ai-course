@@ -1,0 +1,34 @@
+asha@asha-ThinkPad-E470:~$ cat ~/.ssh/id_rsa.pub 
+cat: /home/asha/.ssh/id_rsa.pub: No such file or directory
+asha@asha-ThinkPad-E470:~$ ls ~/.ssh
+asha@asha-ThinkPad-E470:~$ ls ~/.ssh/
+asha@asha-ThinkPad-E470:~$ ssh-keygen -t rsa -b 4096 -C "asha.s@supernet-india.com"
+Generating public/private rsa key pair.
+Enter file in which to save the key (/home/asha/.ssh/id_rsa): 
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/asha/.ssh/id_rsa
+Your public key has been saved in /home/asha/.ssh/id_rsa.pub
+The key fingerprint is:
+SHA256:u0nJ7Js6PLqt+CvSZkQPxvb9xmh433eaY3S7qtHF6ns asha.s@supernet-india.com
+The key's randomart image is:
++---[RSA 4096]----+
+|                 |
+|                 |
+| .               |
+|  *          .   |
+| + + .  S     o  |
+|  . o .o o ..o.  |
+| o   o +* ..o. . |
+|. =...Bo+= o+.E  |
+| +.o*Bo*B.o+*B.. |
++----[SHA256]-----+
+asha@asha-ThinkPad-E470:~$ ls ~/.ssh/
+id_rsa  id_rsa.pub
+asha@asha-ThinkPad-E470:~$ cat ~/.ssh/id_rsa.pub 
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDTKl620nFWOrBapsSwYtYijadIjz1F94Da4+hNcSnq/gOyovlciuOtFBqavEZ+ipswRq4DmnzIxSHxQduQklUBho7s850CeB6Pg2CbPjtOHztAmPj0BKpw+y2YPwQ2WvsPYUqRjXQ+inwsP8eO2Bwsa6H1uyGWEy7z6DAZIrPViA0hIdvNiqtcc6GkVMrm6QbXOr3I5vfcgGFVMDnrssW2j3seVv9OPzNNdPvkQWfAfdzPW7/D2RWVCBhBL7ZcIuDjKqAUtCASG+BRakhxUmP3elU9IN2g5CRGKyuNSC8uuZ/k78llFJ5eY8qUZMT6rIzx4R4+HG5nEYPQP30cy9FvLK7L6tXwZ2cQo/ax1GZaOI01Vw+u7GNMcc5HUtrKltZIMY9sUBzULo+Ewh4uY4jg5rXZR1Ryi+0glCrjc0R/Ipz6S+9dv+N/NjP86go5D6kodnAVaOTpXZVT+zFO5RiHqfXMFosJxmDUdx4hAJsTTKXZi2jZlO9BHboreYWZae4DDrP/yh6f+j/aX/LB36Av8uZYmAWx6pt+8/KfGC3uwO9LWuxXRWCUgaN8Og7yilrvSI/eU3byaI9o1roBER84/RHNHsh1baxk9F1iWShpxTwECzpcAwdLCMZHl4gXB0Ero7TWbNLCmJBfFj98um8S3LzG0Q6Sf4qTecuizPca1w== asha.s@supernet-india.com
+asha@asha-ThinkPad-E470:~$ ^C
+asha@asha-ThinkPad-E470:~$ ^C
+asha@asha-ThinkPad-E470:~$ ^C
+asha@asha-ThinkPad-E470:~$ 
+
